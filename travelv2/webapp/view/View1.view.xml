@@ -1,0 +1,266 @@
+<mvc:View
+    controllerName="travelv2.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+
+    <Page
+        id="page"
+        title="Travel List report"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+
+                <smartFilterBar:SmartFilterBar
+                    id="smartFilterBar"
+                    entitySet="ZC_TravelA"
+                    persistencyKey="TravelSmartFilter"
+                    useToolbar="true"
+                    search=".onSearch">
+
+                    <smartFilterBar:controlConfiguration>
+                        <smartFilterBar:ControlConfiguration key="AgencyId" visibleInAdvancedArea="true" label="Agency ID" />
+                        <smartFilterBar:ControlConfiguration key="CustomerId" visibleInAdvancedArea="true" label="Customer ID" />
+                        <smartFilterBar:ControlConfiguration key="OverallStatus" visibleInAdvancedArea="true" label="Overall Status" />
+                        <smartFilterBar:ControlConfiguration key="TravelId" visibleInAdvancedArea="true" label="Travel ID" />
+                    </smartFilterBar:controlConfiguration>
+
+                </smartFilterBar:SmartFilterBar>
+
+                <smartTable:SmartTable
+                    id="travelSmartTable"
+                    entitySet="ZC_TravelA"
+                    smartFilterId="smartFilterBar"
+                    tableType="ResponsiveTable"
+                    header="Travel List"
+                    showRowCount="true"
+                    enableAutoBinding="true"
+                    enableExport="true"
+                    useVariantManagement="false"
+                    useTablePersonalisation="true"
+                    persistencyKey="TravelSmartTable"
+                    demandPopin="true"
+                    enableAutoColumnWidth="true"
+                    class="sapUiResponsiveContentPadding">
+
+                    <Table
+                        id="travelTable"
+                        growing="true"
+                        growingScrollToLoad="true"
+                        mode="SingleSelectMaster">
+
+                        <columns>
+                            <Column id="TravelId" minScreenWidth="Phone" demandPopin="false">
+                                <customData>
+                                    <core:CustomData key="p13nData" value='\{
+                                        "columnKey": "TravelId",
+                                        "leadingProperty": "TravelId",
+                                        "text": "Travel ID",
+                                        "type": "string",
+                                        "sortProperty": "TravelId",
+                                        "filterProperty": "TravelId",
+                                        "columnIndex": 0,
+                                        "autoColumnWidth": true
+                                    \}' />
+                                </customData>
+                                <Text text="Travel ID" />
+                            </Column>
+
+                            <Column id="AgencyId" minScreenWidth="Tablet" demandPopin="true">
+                                <customData>
+                                    <core:CustomData key="p13nData" value='\{
+                                        "columnKey": "AgencyId",
+                                        "leadingProperty": "AgencyId",
+                                        "text": "Agency ID",
+                                        "type": "string",
+                                        "sortProperty": "AgencyId",
+                                        "filterProperty": "AgencyId",
+                                        "columnIndex": 1,
+                                        "autoColumnWidth": true
+                                    \}' />
+                                </customData>
+                                <Text text="Agency ID" />
+                            </Column>
+
+                            <Column id="CustomerId" minScreenWidth="Tablet" demandPopin="true">
+                                <customData>
+                                    <core:CustomData key="p13nData" value='\{
+                                        "columnKey": "CustomerId",
+                                        "leadingProperty": "CustomerId",
+                                        "text": "Customer ID",
+                                        "type": "string",
+                                        "sortProperty": "CustomerId",
+                                        "filterProperty": "CustomerId",
+                                        "columnIndex": 2,
+                                        "autoColumnWidth": true
+                                    \}' />
+                                </customData>
+                                <Text text="Customer ID" />
+                            </Column>
+
+                            <Column id="BeginDate" minScreenWidth="Tablet" demandPopin="true">
+                                <customData>
+                                    <core:CustomData key="p13nData" value='\{
+                                        "columnKey": "BeginDate",
+                                        "leadingProperty": "BeginDate",
+                                        "text": "Starting Date",
+                                        "type": "date",
+                                        "edmType": "Edm.DateTime",
+                                        "sortProperty": "BeginDate",
+                                        "filterProperty": "BeginDate",
+                                        "columnIndex": 3,
+                                        "autoColumnWidth": true
+                                    \}' />
+                                </customData>
+                                <Text text="Starting Date" />
+                            </Column>
+
+                            <Column id="EndDate" minScreenWidth="Tablet" demandPopin="true">
+                                <customData>
+                                    <core:CustomData key="p13nData" value='\{
+                                        "columnKey": "EndDate",
+                                        "leadingProperty": "EndDate",
+                                        "text": "End Date",
+                                        "type": "date",
+                                        "edmType": "Edm.DateTime",
+                                        "sortProperty": "EndDate",
+                                        "filterProperty": "EndDate",
+                                        "columnIndex": 4,
+                                        "autoColumnWidth": true
+                                    \}' />
+                                </customData>
+                                <Text text="End Date" />
+                            </Column>
+
+                            <Column id="BookingFee" hAlign="End" minScreenWidth="Tablet" demandPopin="true">
+                                <customData>
+                                    <core:CustomData key="p13nData" value='\{
+                                        "columnKey": "BookingFee",
+                                        "leadingProperty": "BookingFee",
+                                        "additionalProperty": "CurrencyCode",
+                                        "text": "Booking Fee",
+                                        "type": "numeric",
+                                        "edmType": "Edm.Decimal",
+                                        "isCurrency": true,
+                                        "unit": "CurrencyCode",
+                                        "sortProperty": "BookingFee",
+                                        "filterProperty": "BookingFee",
+                                        "columnIndex": 5,
+                                        "autoColumnWidth": true
+                                    \}' />
+                                </customData>
+                                <Text text="Booking Fee" />
+                            </Column>
+
+                            <Column id="LocalLastChangedBy" minScreenWidth="Tablet" demandPopin="true">
+                                <customData>
+                                    <core:CustomData key="p13nData" value='\{
+                                        "columnKey": "LocalLastChangedBy",
+                                        "leadingProperty": "LocalLastChangedBy",
+                                        "text": "Changed By",
+                                        "type": "string",
+                                        "sortProperty": "LocalLastChangedBy",
+                                        "filterProperty": "LocalLastChangedBy",
+                                        "columnIndex": 6,
+                                        "autoColumnWidth": true
+                                    \}' />
+                                </customData>
+                                <Text text="Changed By" />
+                            </Column>
+
+                            <Column id="LastChangedAt" minScreenWidth="Tablet" demandPopin="true">
+                                <customData>
+                                    <core:CustomData key="p13nData" value='\{
+                                        "columnKey": "LastChangedAt",
+                                        "leadingProperty": "LastChangedAt",
+                                        "text": "Changed On",
+                                        "type": "date",
+                                        "edmType": "Edm.DateTimeOffset",
+                                        "sortProperty": "LastChangedAt",
+                                        "filterProperty": "LastChangedAt",
+                                        "columnIndex": 7,
+                                        "autoColumnWidth": true
+                                    \}' />
+                                </customData>
+                                <Text text="Changed On" />
+                            </Column>
+
+                            <Column id="LocalCreatedBy" minScreenWidth="Tablet" demandPopin="true">
+                                <customData>
+                                    <core:CustomData key="p13nData" value='\{
+                                        "columnKey": "LocalCreatedBy",
+                                        "leadingProperty": "LocalCreatedBy",
+                                        "text": "Created By",
+                                        "type": "string",
+                                        "sortProperty": "LocalCreatedBy",
+                                        "filterProperty": "LocalCreatedBy",
+                                        "columnIndex": 8,
+                                        "autoColumnWidth": true
+                                    \}' />
+                                </customData>
+                                <Text text="Created By" />
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem type="Navigation">
+                                <cells>
+                                    <ObjectIdentifier title="{TravelId}" />
+
+                                    <Text text="{AgencyId}" />
+
+                                    <Text text="{CustomerId}" />
+
+                                    <Text text="{
+                                        path: 'BeginDate',
+                                        type: 'sap.ui.model.type.Date',
+                                        formatOptions: {
+                                            style: 'medium'
+                                        }
+                                    }" />
+
+                                    <Text text="{
+                                        path: 'EndDate',
+                                        type: 'sap.ui.model.type.Date',
+                                        formatOptions: {
+                                            style: 'medium'
+                                        }
+                                    }" />
+
+                                    <ObjectNumber
+                                        number="{
+                                            path: 'BookingFee',
+                                            type: 'sap.ui.model.type.Float',
+                                            formatOptions: {
+                                                minFractionDigits: 2,
+                                                maxFractionDigits: 2
+                                            }
+                                        }"
+                                        unit="{CurrencyCode}" />
+
+                                    <Text text="{LocalLastChangedBy}" />
+
+                                    <Text text="{
+                                        path: 'LastChangedAt',
+                                        type: 'sap.ui.model.type.DateTime',
+                                        formatOptions: {
+                                            style: 'medium'
+                                        }
+                                    }" />
+
+                                    <Text text="{LocalCreatedBy}" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </smartTable:SmartTable>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
